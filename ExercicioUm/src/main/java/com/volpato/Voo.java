@@ -12,7 +12,7 @@ public class Voo {
 	private Rota rota;
 	private Status status;
 	
-	public Voo(Rota rota, LocalDateTime datahora, Duration duracao) {
+	public Voo(LocalDateTime datahora, Duration duracao, Rota rota, Status CONFIRMADO) {
 		this.rota = rota;
 		this.datahora = datahora;
 		this.duracao = duracao;
@@ -37,5 +37,10 @@ public class Voo {
 	
 	public void setStatus(Status novo) {
 		this.status = novo;
+	}
+
+	@Override
+	public String toString() {
+		return datahora + " - " + rota + "( " + status + ")";
 	}
 }
