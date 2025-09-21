@@ -1,67 +1,44 @@
 package com.volpato;
 
 import java.time.LocalDateTime;
-import java.time.Duration;
 
 public class App {
+    public static void main(String[] args) {
 
-	public static void main(String[] args) {
+        Geo poaGeo = new Geo(-30.033056, -51.230000);
+        Geo gruGeo = new Geo(-23.435556, -46.473056);
+        Geo gigGeo = new Geo(-22.809999, -43.250555);
 
-        // Gerenciadores
-        GerenciadorCias gerCias = new GerenciadorCias();
-        GerenciadorAeronaves gerAeronaves = new GerenciadorAeronaves();
-        GerenciadorAeroportos gerAeroportos = new GerenciadorAeroportos();
-        GerenciadorRotas gerRotas = new GerenciadorRotas();
-        GerenciadorVoos gerVoos = new GerenciadorVoos();
+        Aeroporto POA = new Aeroporto("POA", "Porto Alegre", poaGeo);
+        Aeroporto GRU = new Aeroporto("GRU", "Guarulhos", gruGeo);
+        Aeroporto GIG = new Aeroporto("GIG", "Galeão", gigGeo);
 
-        // Cadastrar companhias
-        CiaAerea latam = new CiaAerea("JJ", "LATAM");
-        CiaAerea gol = new CiaAerea("G3", "GOL");
-        gerCias.adicionar(latam);
-        gerCias.adicionar(gol);
+        CiaAerea cia = new CiaAerea("G3", "Gol");
+        Aeronave a320 = new Aeronave("A320", "Airbus A320", 180);
 
-        // Cadastrar aeronaves
-        Aeronave b737 = new Aeronave("733", "Boeing 737-300", 140);
-        Aeronave a380 = new Aeronave("380", "Airbus A380", 644);
-        gerAeronaves.adicionar(b737);
-        gerAeronaves.adicionar(a380);
+        Rota r1 = new Rota(cia, POA, GRU, a320);
+        Rota r2 = new Rota(cia, GRU, GIG, a320);
 
-        // Cadastrar aeroportos
-        Aeroporto gru = new Aeroporto("GRU", "Guarulhos Intl", new Geo(-23.4356, -46.4731));
-        Aeroporto poa = new Aeroporto("POA", "Salgado Filho Intl", new Geo(-29.9939, -51.1711));
-        gerAeroportos.adicionar(gru);
-        gerAeroportos.adicionar(poa);
+        double km = Geo.distancia(POA.getLocal(), GRU.getLocal());
+        System.out.printf("Distância POA-GRU: %.2f km%n", km);
 
-        // Criar rota
-        Rota rota1 = new Rota(latam, gru, poa, b737);
-        gerRotas.adicionar(rota1);
+        VooDireto vd = new VooDireto(LocalDateTime.of(2025, 9, 21, 14, 0), r1);
+        System.out.println("VooDireto: " + vd);
+        System.out.println("Duração VooDireto: " + vd.getDuracao());
 
-        // Criar voos
-        LocalDateTime datahora = LocalDateTime.of(2023, 9, 15, 8, 0);
-        Duration duracao1 = Duration.ofMinutes(120);
-        Voo voo = new Voo(datahora, duracao1, rota1, Voo.Status.CONFIRMADO);
-		
-		gerVoos.adicionar(voo);
+        VooEscalas ve = new VooEscalas(LocalDateTime.of(2025, 9, 22, 8, 30));
+        ve.adicionaRota(r1); // POA -> GRU
+        ve.adicionaRota(r2); // GRU -> GIG
+        System.out.println("VooEscalas: " + ve);
+        System.out.println("Duração VooEscalas: " + ve.getDuracao());
 
-        // Exibir
-        System.out.println("=== Companhias ===");
-        for (CiaAerea c : gerCias.listarTodas())
-            System.out.println(c);
+        GerenciadorVoos ger = new GerenciadorVoos();
+        ger.adicionar(vd);
+        ger.adicionar(ve);
 
-        System.out.println("\n=== Aeronaves ===");
-        for (Aeronave a : gerAeronaves.listarTodas())
-            System.out.println(a);
-
-        System.out.println("\n=== Aeroportos ===");
-        for (Aeroporto a : gerAeroportos.listarTodos())
-            System.out.println(a);
-
-        System.out.println("\n=== Rotas ===");
-        for (Rota r : gerRotas.listarTodas())
-            System.out.println(r);
-
-        System.out.println("\n=== Voos ===");
-        for (Voo v : gerVoos.listarTodos())
+        System.out.println("\n--- Todos os voos no gerenciador ---");
+        for (Voo v : ger.listarTodos()) {
             System.out.println(v);
+        }
     }
 }
