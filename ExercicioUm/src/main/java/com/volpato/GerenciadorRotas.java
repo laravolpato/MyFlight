@@ -28,5 +28,4 @@ public ArrayList<Rota> listarTodas() {
         }
         return listaOrigem;
 }
-
 }

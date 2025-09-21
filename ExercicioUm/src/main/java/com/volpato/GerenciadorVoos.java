@@ -8,7 +8,6 @@ public class GerenciadorVoos {
 
     public GerenciadorVoos() {
         this.voos = new ArrayList<>();
-
     }
 
     public void adicionar(Voo voo) {
