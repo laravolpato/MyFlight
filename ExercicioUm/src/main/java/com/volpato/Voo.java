@@ -75,7 +75,6 @@ public abstract class Voo {
         this.status = s;
     }
 
-    // Interface pública exigida pelo enunciado
     public abstract Rota getRota();
     public abstract java.time.Duration getDuracao();
 
